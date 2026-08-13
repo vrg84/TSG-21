@@ -1,1 +1,112 @@
-<router-outlet></router-outlet>
+<main class="page-shell">
+  @if (submitted) {
+    <section class="confirmation" aria-live="polite">
+      <h1>Bedankt voor je inschrijving!</h1>
+      <p>Je gegevens zijn goed ontvangen.</p>
+    </section>
+  } @else {
+    <form class="registration-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <header>
+        <h1>Inschrijfformulier</h1>
+        <p>Vul je gegevens in om je aan te melden.</p>
+      </header>
+
+      <div class="form-field">
+        <label for="name">Naam</label>
+        <input
+          id="name"
+          type="text"
+          formControlName="name"
+          placeholder="Voor- en achternaam"
+          (blur)="form.controls.name.markAsTouched()"
+        />
+      </div>
+
+      <fieldset>
+        <legend>Inschrijven voor</legend>
+        <label class="choice">
+          <input type="radio" formControlName="registration" value="workshop" />
+          <span>Workshop</span>
+        </label>
+        <label class="choice">
+          <input type="radio" formControlName="registration" value="webinar" />
+          <span>Webinar</span>
+        </label>
+        <label class="choice">
+          <input type="radio" formControlName="registration" value="nieuwsbrief" />
+          <span>Nieuwsbrief</span>
+        </label>
+        @if (showError(form.controls.registration)) {
+          <p class="error">Kies waarvoor je je wilt inschrijven.</p>
+        }
+      </fieldset>
+
+      <fieldset>
+        <legend>Contactvoorkeur</legend>
+        <div class="choice-row">
+          <label class="choice">
+            <input type="radio" formControlName="contactPreference" value="email" />
+            <span>E-mail</span>
+          </label>
+          <label class="choice">
+            <input type="radio" formControlName="contactPreference" value="phone" />
+            <span>Telefoon</span>
+          </label>
+        </div>
+        @if (showError(form.controls.contactPreference)) {
+          <p class="error">Kies een contactvoorkeur.</p>
+        }
+      </fieldset>
+
+      @if (form.controls.contactPreference.value === 'email') {
+        <div class="form-field">
+          <label for="email">E-mailadres</label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="naam@voorbeeld.nl"
+            [class.invalid]="showError(form.controls.email)"
+            (blur)="form.controls.email.markAsTouched()"
+          />
+          @if (showError(form.controls.email)) {
+            <p class="error">
+              @if (form.controls.email.hasError('required')) {
+                Voer een e-mailadres in.
+              } @else {
+                Voer een geldig e-mailadres in.
+              }
+            </p>
+          }
+        </div>
+      } @else if (form.controls.contactPreference.value === 'phone') {
+        <div class="form-field">
+          <label for="phone">Telefoonnummer</label>
+          <input
+            id="phone"
+            type="tel"
+            formControlName="phone"
+            placeholder="06 12345678"
+            [class.invalid]="showError(form.controls.phone)"
+            (blur)="form.controls.phone.markAsTouched()"
+          />
+          @if (showError(form.controls.phone)) {
+            <p class="error">Voer een geldig telefoonnummer in.</p>
+          }
+        </div>
+      }
+
+      <div class="terms-field">
+        <label class="checkbox-label">
+          <input type="checkbox" formControlName="terms" />
+          <span>Ik ga akkoord met de voorwaarden</span>
+        </label>
+        @if (showError(form.controls.terms)) {
+          <p class="error">Je moet akkoord gaan met de voorwaarden.</p>
+        }
+      </div>
+
+      <button type="submit">Verzenden</button>
+    </form>
+  }
+</main>

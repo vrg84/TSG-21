@@ -1,0 +1,165 @@
+ :host {
+	display: block;
+	min-height: 100vh;
+	color: #111;
+	font-family: Arial, Helvetica, sans-serif;
+}
+
+.page-shell {
+	min-height: 100vh;
+	padding: 32px 34px;
+	box-sizing: border-box;
+}
+
+.registration-form,
+.confirmation {
+	width: min(320px, 100%);
+}
+
+h1 {
+	margin: 0;
+	font-size: 24px;
+	line-height: 1.2;
+}
+
+header p,
+.confirmation p {
+	margin: 4px 0 24px;
+	font-size: 14px;
+}
+
+.form-field,
+fieldset,
+.terms-field {
+	margin: 0 0 22px;
+}
+
+label,
+legend {
+	color: #293747;
+	font-size: 13px;
+}
+
+label,
+legend {
+	display: block;
+}
+
+fieldset {
+	padding: 0;
+	border: 0;
+}
+
+legend {
+	margin-bottom: 8px;
+}
+
+input[type='text'],
+input[type='email'],
+input[type='tel'] {
+	display: block;
+	width: 320px;
+	max-width: 100%;
+	height: 40px;
+	margin-top: 8px;
+	padding: 0 16px;
+	box-sizing: border-box;
+	border: 0;
+	border-bottom: 1px solid #999;
+	border-radius: 0;
+	background: #f3f3f3;
+	color: #111;
+	font: inherit;
+	font-size: 14px;
+}
+
+input::placeholder {
+	color: #718096;
+}
+
+.choice {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 8px;
+	color: #111;
+	font-size: 14px;
+}
+
+.choice-row {
+	display: flex;
+	gap: 24px;
+}
+
+input[type='radio'] {
+	appearance: none;
+	width: 20px;
+	height: 20px;
+	margin: 0;
+	border: 1px solid #111;
+	border-radius: 50%;
+	background: #fff;
+}
+
+input[type='radio']:checked::after {
+	display: block;
+	width: 10px;
+	height: 10px;
+	margin: 4px;
+	border-radius: 50%;
+	background: #222;
+	content: '';
+}
+
+.checkbox-label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: #111;
+	font-size: 14px;
+}
+
+input[type='checkbox'] {
+	appearance: none;
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	border: 1px solid #111;
+	background: #fff;
+}
+
+input[type='checkbox']:checked {
+	background: #1769ff;
+	box-shadow: inset 0 0 0 3px #fff;
+}
+
+.error {
+	margin: 4px 0 0;
+	color: #e31b23;
+	font-size: 12px;
+}
+
+button {
+	padding: 12px 16px;
+	border: 0;
+	border-radius: 0;
+	background: #1769ff;
+	color: #fff;
+	font: inherit;
+	font-size: 14px;
+	cursor: pointer;
+}
+
+button:hover {
+	background: #0d55d8;
+}
+
+@media (max-width: 480px) {
+	.page-shell {
+		padding: 32px 24px;
+	}
+
+	.choice-row {
+		gap: 16px;
+	}
+}

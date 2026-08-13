@@ -1,0 +1,122 @@
+<main class="page-shell">
+  @if (sent) {
+    <section class="confirmation" aria-live="polite">
+      <h1>Bedankt voor je inschrijving!</h1>
+      <p>Je gegevens zijn succesvol verzonden.</p>
+    </section>
+  } @else {
+    <form class="registration-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <header class="form-header">
+        <h1>Inschrijfformulier</h1>
+        <p>Vul je gegevens in om je aan te melden.</p>
+      </header>
+
+      <div class="field-group">
+        <label for="name">Naam</label>
+        <input
+          id="name"
+          type="text"
+          formControlName="name"
+          placeholder="Voor- en achternaam"
+          [class.invalid]="showError('name')"
+        />
+        @if (showError('name')) {
+          <p class="error" id="name-error">{{ errorMessage('name') }}</p>
+        }
+      </div>
+
+      <fieldset class="field-group radio-group" [class.has-error]="showError('registration')">
+        <legend>Inschrijven voor</legend>
+        <label>
+          <input type="radio" value="Workshop" formControlName="registration" />
+          <span>Workshop</span>
+        </label>
+        <label>
+          <input type="radio" value="Webinar" formControlName="registration" />
+          <span>Webinar</span>
+        </label>
+        <label>
+          <input type="radio" value="Nieuwsbrief" formControlName="registration" />
+          <span>Nieuwsbrief</span>
+        </label>
+        @if (showError('registration')) {
+          <p class="error">{{ errorMessage('registration') }}</p>
+        }
+      </fieldset>
+
+      <fieldset
+        class="field-group radio-group contact-group"
+        [class.has-error]="showError('contactPreference')"
+      >
+        <legend>Contactvoorkeur</legend>
+        <div class="radio-row">
+          <label>
+            <input
+              type="radio"
+              value="email"
+              formControlName="contactPreference"
+              (change)="selectContactPreference('email')"
+            />
+            <span>E-mail</span>
+          </label>
+          <label>
+            <input
+              type="radio"
+              value="phone"
+              formControlName="contactPreference"
+              (change)="selectContactPreference('phone')"
+            />
+            <span>Telefoon</span>
+          </label>
+        </div>
+        @if (showError('contactPreference')) {
+          <p class="error">{{ errorMessage('contactPreference') }}</p>
+        }
+      </fieldset>
+
+      @if (form.controls.contactPreference.value === 'email') {
+        <div class="field-group">
+          <label for="email">E-mailadres</label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="naam@voorbeeld.nl"
+            [class.invalid]="showError('email')"
+          />
+          @if (showError('email')) {
+            <p class="error" id="email-error">{{ errorMessage('email') }}</p>
+          }
+        </div>
+      }
+
+      @if (form.controls.contactPreference.value === 'phone') {
+        <div class="field-group">
+          <label for="phone">Telefoonnummer</label>
+          <input
+            id="phone"
+            type="tel"
+            formControlName="phone"
+            placeholder="06-12345678"
+            [class.invalid]="showError('phone')"
+          />
+          @if (showError('phone')) {
+            <p class="error" id="phone-error">{{ errorMessage('phone') }}</p>
+          }
+        </div>
+      }
+
+      <div class="field-group terms-group">
+        <label class="checkbox-label">
+          <input type="checkbox" formControlName="terms" />
+          <span>Ik ga akkoord met de voorwaarden</span>
+        </label>
+        @if (showError('terms')) {
+          <p class="error" id="terms-error">{{ errorMessage('terms') }}</p>
+        }
+      </div>
+
+      <button type="submit">Verzenden</button>
+    </form>
+  }
+</main>

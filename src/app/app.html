@@ -18,6 +18,7 @@
           type="text"
           formControlName="name"
           placeholder="Voor- en achternaam"
+          [class.invalid]="showError(form.controls.name)"
           (blur)="form.controls.name.markAsTouched()"
         />
       </div>

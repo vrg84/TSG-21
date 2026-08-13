@@ -22,7 +22,7 @@ export class App {
   protected readonly form = new FormGroup({
     name: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
     registration: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
-    contactPreference: new FormControl('email', { nonNullable: true, validators: [Validators.required] }),
+    contactPreference: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
     email: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email] }),
     phone: new FormControl('', { nonNullable: true }),
     terms: new FormControl(false, { nonNullable: true, validators: [Validators.requiredTrue] })
